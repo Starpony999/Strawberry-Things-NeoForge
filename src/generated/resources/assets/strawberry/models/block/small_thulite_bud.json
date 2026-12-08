@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/small_amethyst_bud",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "strawberry:block/small_thulite_bud"
+  }
+}

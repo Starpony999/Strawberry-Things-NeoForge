@@ -248,6 +248,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         blockItem(set.getPressurePlate());
         blockItem(set.getFenceGate());
         blockItem(set.getTrapdoor(), "_bottom");
+        signBlock((StandingSignBlock) set.getSign().get(), (WallSignBlock) set.getWallSign().get(),
+                blockTexture(set.getPlanks().get()));
+        hangingSignBlock(set.getHangingSign().get(), set.getWallHangingSign().get(),
+                blockTexture(set.getPlanks().get()));
     }
     public void registerFullStoneSet(StoneSet set) {
         simpleBlockWithItem(set.getBase().get(), cubeAll(set.getBase().get()));
@@ -370,10 +374,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
     private int getYRotation(Direction direction) {
         return switch (direction) {
-            case NORTH -> 90;
-            case SOUTH -> 270;
-            case WEST -> 0;
-            case EAST -> 180;
+            case NORTH -> 0;
+            case SOUTH -> 180;
+            case WEST -> 270;
+            case EAST -> 90;
             default -> 0;
         };
     }
