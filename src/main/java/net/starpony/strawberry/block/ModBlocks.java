@@ -26,7 +26,7 @@ import net.starpony.strawberry.block.signs.ModHangingSignBlock;
 import net.starpony.strawberry.block.signs.ModStandingSignBlock;
 import net.starpony.strawberry.block.signs.ModWallHangingSignBlock;
 import net.starpony.strawberry.block.signs.ModWallSignBlock;
-import net.starpony.strawberry.item.ModItems;
+import net.starpony.strawberry.item.ModItemRegistry;
 import net.starpony.strawberry.util.ModParticleTypes;
 import net.starpony.strawberry.util.ModWoodTypes;
 import net.starpony.strawberry.util.sets.*;
@@ -154,8 +154,8 @@ public class ModBlocks {
     // Registry helpers
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {DeferredBlock<T> deferred = BLOCKS.register(name, block);registerBlockItem(name, deferred);return deferred;}
     private static <T extends Block> DeferredBlock<T> registerFireProofBlock(String name, Supplier<T> block) {DeferredBlock<T> deferred = BLOCKS.register(name, block);registerFireProofBlockItem(name, deferred);return deferred;}
-    private static <T extends Block> void registerFireProofBlockItem(String name, DeferredBlock<T> block) {ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().fireResistant()));}
-    private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block) {ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));}
+    private static <T extends Block> void registerFireProofBlockItem(String name, DeferredBlock<T> block) {ModItemRegistry.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().fireResistant()));}
+    private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block) {ModItemRegistry.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));}
     private static <T extends Block> DeferredBlock<T> registerBlockWithoutItem(String name, Supplier<T> block) {return BLOCKS.register(name, block);}
 
     // Set Methods
@@ -785,7 +785,7 @@ public class ModBlocks {
                 )
         );
 
-        ModItems.ITEMS.register(name + "_torch", () -> new StandingAndWallBlockItem(
+        ModItemRegistry.ITEMS.register(name + "_torch", () -> new StandingAndWallBlockItem(
                 torch.get(),
                 wallTorch.get(),
                 new Item.Properties(),
