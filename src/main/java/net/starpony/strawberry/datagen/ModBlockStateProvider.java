@@ -256,6 +256,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(set.getBricks().get(), cubeAll(set.getBricks().get()));
         simpleBlockWithItem(set.getCrackedBricks().get(), cubeAll(set.getCrackedBricks().get()));
         simpleBlockWithItem(set.getSmooth().get(), cubeAll(set.getSmooth().get()));
+        simpleBlockWithItem(set.getTiles().get(), cubeAll(set.getTiles().get()));
+        simpleBlockWithItem(set.getCrackedTiles().get(), cubeAll(set.getCrackedTiles().get()));
         // Helper method for one stone variant
         Consumer<StoneVariant> registerVariant = variant -> {
             stairsBlock(variant.stairs.get(), blockTexture(variant.base.get()));
