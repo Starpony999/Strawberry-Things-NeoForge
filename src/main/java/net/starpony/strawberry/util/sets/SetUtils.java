@@ -88,6 +88,8 @@ public class SetUtils {
         // Signs and Boats
         output.accept(woodSet.getSignItem());
         output.accept(woodSet.getHangingSignItem());
+        output.accept(woodSet.getBoat());
+        output.accept(woodSet.getChestBoat());
     }
     public static void addNightmareWoodSet(CreativeModeTab.Output output, WoodSet woodSet) {
         // Logs and wood
@@ -112,6 +114,8 @@ public class SetUtils {
         output.accept(woodSet.getFenceGate());
         output.accept(woodSet.getDoor());
         output.accept(woodSet.getTrapdoor());
+        output.accept(woodSet.getBoat());
+        output.accept(woodSet.getChestBoat());
     }
     public static void addRedStoneSet(CreativeModeTab.Output output, StoneSet stone) {
         output.accept(stone.getButton());

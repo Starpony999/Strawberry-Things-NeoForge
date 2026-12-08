@@ -5,6 +5,7 @@ import com.mojang.datafixers.util.Pair;
 import net.starpony.strawberry.Strawberry;
 import net.starpony.strawberry.entity.ModBoatEntity;
 import net.starpony.strawberry.entity.ModChestBoatEntity;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.model.ListModel;
@@ -24,11 +25,17 @@ public class ModBoatRenderer extends BoatRenderer {
     public ModBoatRenderer(EntityRendererProvider.Context pContext, boolean pChestBoat) {
         super(pContext, pChestBoat);
         this.boatResources = Stream.of(ModBoatEntity.Type.values()).collect(ImmutableMap.toImmutableMap(type -> type,
-                type -> Pair.of(ResourceLocation.fromNamespaceAndPath(Strawberry.MOD_ID, getTextureLocation(type, pChestBoat)), this.createBoatModel(pContext, type, pChestBoat))));
+                type -> Pair.of(getTextureLocation(type, pChestBoat), this.createBoatModel(pContext, type, pChestBoat))));
     }
 
-    private static String getTextureLocation(ModBoatEntity.Type pType, boolean pChestBoat) {
-        return pChestBoat ? "textures/entity/chest_boat/" + pType.getName() + ".png" : "textures/entity/boat/" + pType.getName() + ".png";
+    private static ResourceLocation getTextureLocation(ModBoatEntity.Type pType, boolean pChestBoat) {
+        String boatDirectory = pChestBoat ? "chest_boat" : "boat";
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(
+                Strawberry.MOD_ID, "textures/entity/" + boatDirectory + "/" + pType.getName() + "_boat.png");
+        if (Minecraft.getInstance().getResourceManager().getResource(texture).isPresent()) {
+            return texture;
+        }
+        return ResourceLocation.withDefaultNamespace("textures/entity/" + boatDirectory + "/oak.png");
     }
 
     private ListModel<Boat> createBoatModel(EntityRendererProvider.Context pContext, ModBoatEntity.Type pType, boolean pChestBoat) {
