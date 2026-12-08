@@ -23,8 +23,7 @@ import net.starpony.strawberry.util.sets.WoodSet;
 
 public class ModItems {
 
-    public static final DeferredRegister.Items ITEMS =
-            DeferredRegister.createItems(Strawberry.MOD_ID);
+    public static final DeferredRegister.Items ITEMS = ModItemRegistry.ITEMS;
 
     // Gems and Minerals
     public static final DeferredItem<Item> ALUMINUM_SCRAP = ITEMS.register("aluminum_scrap", () -> new Item(new Item.Properties()));
