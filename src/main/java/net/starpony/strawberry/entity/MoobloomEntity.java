@@ -3,6 +3,7 @@ package net.starpony.strawberry.entity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -154,6 +155,8 @@ public class MoobloomEntity extends Animal {
         cow.setNoAi(this.isNoAi());
 
         serverLevel.addFreshEntity(cow);
+        serverLevel.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.5, this.getZ(),
+                8, 0.3, 0.3, 0.3, 0.02);
         for (int i = 0; i < 5; i++) {
             this.spawnAtLocation(Items.DANDELION);
         }

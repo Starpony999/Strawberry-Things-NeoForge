@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=down": { "model": "strawberry:block/small_thulite_bud", "x": 180 },
+    "facing=east": { "model": "strawberry:block/small_thulite_bud", "x": 90, "y": 90 },
+    "facing=north": { "model": "strawberry:block/small_thulite_bud", "x": 90 },
+    "facing=south": { "model": "strawberry:block/small_thulite_bud", "x": 90, "y": 180 },
+    "facing=up": { "model": "strawberry:block/small_thulite_bud" },
+    "facing=west": { "model": "strawberry:block/small_thulite_bud", "x": 90, "y": 270 }
+  }
+}

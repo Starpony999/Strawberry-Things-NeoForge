@@ -130,6 +130,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         stainedGlassPaneItem(ModBlocks.TURQUOISE.getStainedGlassPane());
         stainedGlassPaneItem(ModBlocks.INDIGO.getStainedGlassPane());
         stainedGlassPaneItem(ModBlocks.LAVENDER.getStainedGlassPane());
+        stainedGlassPaneItem(ModBlocks.TAN.getStainedGlassPane());
 
 
         // ---- Wood Sets ----
@@ -195,10 +196,19 @@ public class ModItemModelProvider extends ItemModelProvider {
         fenceItem(set.getFence(), set.getPlanks());
         basicItem(set.getDoor().asItem());
         saplingItem(set.getSapling());
-        basicItem(set.getSignItem().asItem());
-        basicItem(set.getHangingSignItem().asItem());
+        if (set == ModBlocks.BLOODWOOD) {
+            signItemModel(set.getSignItem(), "warped_sign");
+            signItemModel(set.getHangingSignItem(), "warped_hanging_sign");
+        } else {
+            basicItem(set.getSignItem().asItem());
+            basicItem(set.getHangingSignItem().asItem());
+        }
         boatItemModel(set.getBoat(), "oak_boat");
         boatItemModel(set.getChestBoat(), "oak_chest_boat");
+    }
+    private void signItemModel(DeferredItem<Item> item, String vanillaTexture) {
+        withExistingParent(item.getId().getPath(), mcLoc("item/generated"))
+                .texture("layer0", mcLoc("item/" + vanillaTexture));
     }
     private void boatItemModel(DeferredItem<Item> item, String vanillaModel) {
         ResourceLocation texture = modLoc("item/" + item.getId().getPath());

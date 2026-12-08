@@ -5,6 +5,7 @@
   "mixins": [
     "EntityAccessor",
     "EntityFluidMixin",
+    "LavaBoatMixin",
     "EntitySwimmingAccessor",
     "EntitySwimmingMixin",
     "LivingEntitySprintAccessor",

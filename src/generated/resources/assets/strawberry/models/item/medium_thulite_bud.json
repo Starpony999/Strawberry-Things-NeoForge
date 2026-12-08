@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "strawberry:block/medium_thulite_bud"
+  }
+}
