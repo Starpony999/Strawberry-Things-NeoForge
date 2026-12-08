@@ -57,6 +57,7 @@ public class Strawberry {
         ModSounds.register(modEventBus);
         ModParticleTypes.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModItems.register(modEventBus);
         ModEntities.register(modEventBus);
         ModBlockEntities.register(modEventBus);
 

@@ -108,10 +108,10 @@ public class ModItems {
     public static final DeferredItem<Item> SIMPLE_UPGRADE_SMITHING_TEMPLATE = ITEMS.register("simple_upgrade_smithing_template", SmithingTemplateItem::createNetheriteUpgradeTemplate);
 
     //Wood Set
-    public static final WoodSet SYCAMORE = registerWoodSet("sycamore", ModBlocks.SYCAMORE, ModBoatEntity.Type.SYCAMORE);
-    public static final WoodSet PLUM = registerWoodSet("plum", ModBlocks.PLUM, ModBoatEntity.Type.PLUM);
-    public static final WoodSet BLOODWOOD = registerWoodSet("bloodwood", ModBlocks.BLOODWOOD, ModBoatEntity.Type.BLOODWOOD);
-    public static final WoodSet VOID = registerWoodSet("void", ModBlocks.VOID, ModBoatEntity.Type.VOID);
+    public static WoodSet SYCAMORE;
+    public static WoodSet PLUM;
+    public static WoodSet BLOODWOOD;
+    public static WoodSet VOID;
 
     //Registry Helpers
     public static GemSet registerGemSet(String name, Tier toolMaterial, Holder armorMaterial, boolean withShard, boolean fireproof) {
@@ -184,6 +184,10 @@ public class ModItems {
         return woodSet.setItems(sign, hangingSign, boat, chestBoat);
     }
     public static void register(IEventBus eventBus) {
+        SYCAMORE = registerWoodSet("sycamore", ModBlocks.SYCAMORE, ModBoatEntity.Type.SYCAMORE);
+        PLUM = registerWoodSet("plum", ModBlocks.PLUM, ModBoatEntity.Type.PLUM);
+        BLOODWOOD = registerWoodSet("bloodwood", ModBlocks.BLOODWOOD, ModBoatEntity.Type.BLOODWOOD);
+        VOID = registerWoodSet("void", ModBlocks.VOID, ModBoatEntity.Type.VOID);
         ITEMS.register(eventBus);
     }
 }
