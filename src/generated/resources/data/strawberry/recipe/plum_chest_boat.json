@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "transportation",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "strawberry:plum_boat"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "strawberry:plum_chest_boat"
+  }
+}

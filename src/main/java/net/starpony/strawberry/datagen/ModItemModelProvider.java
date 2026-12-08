@@ -27,6 +27,7 @@ import java.util.LinkedHashMap;
 
 public class ModItemModelProvider extends ItemModelProvider {
 
+    private final ExistingFileHelper existingFileHelper;
     private static LinkedHashMap<ResourceKey<TrimMaterial>, Float> trimMaterials = new LinkedHashMap<>();
     static {
         trimMaterials.put(TrimMaterials.QUARTZ, 0.1F);
@@ -43,6 +44,7 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
         super(output, Strawberry.MOD_ID, existingFileHelper);
+        this.existingFileHelper = existingFileHelper;
     }
 
     @Override
@@ -195,6 +197,16 @@ public class ModItemModelProvider extends ItemModelProvider {
         saplingItem(set.getSapling());
         basicItem(set.getSignItem().asItem());
         basicItem(set.getHangingSignItem().asItem());
+        boatItemModel(set.getBoat(), "oak_boat");
+        boatItemModel(set.getChestBoat(), "oak_chest_boat");
+    }
+    private void boatItemModel(DeferredItem<Item> item, String vanillaModel) {
+        ResourceLocation texture = modLoc("item/" + item.getId().getPath());
+        if (existingFileHelper.exists(texture, PackType.CLIENT_RESOURCES, ".png", "textures")) {
+            basicItem(item.get());
+        } else {
+            withExistingParent(item.getId().getPath(), mcLoc("item/" + vanillaModel));
+        }
     }
     private void gemSetItem(GemSet set) {
         basicItem(set.getGem().get());

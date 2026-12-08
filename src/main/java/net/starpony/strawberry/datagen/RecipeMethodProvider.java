@@ -66,6 +66,17 @@ public class RecipeMethodProvider extends RecipeProvider implements IConditionBu
         registerWoodRecipe(output, woodSet.getLog().get(), woodSet.getWood().get(), woodSet.getName(), "1");
         registerWoodRecipe(output, woodSet.getStrippedLog().get(), woodSet.getStrippedWood().get(), woodSet.getName(), "2");
         registerPlankRecipes(output, new Block[]{woodSet.getLog().get(), woodSet.getWood().get(), woodSet.getStrippedLog().get(), woodSet.getStrippedWood().get()}, woodSet.getPlanks().get());
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, woodSet.getBoat().get())
+                .pattern("P P")
+                .pattern("PPP")
+                .define('P', woodSet.getPlanks().get())
+                .unlockedBy("has_" + woodSet.getName() + "_planks", has(woodSet.getPlanks().get()))
+                .save(output, woodSet.getName() + "_boat");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, woodSet.getChestBoat().get())
+                .requires(Items.CHEST)
+                .requires(woodSet.getBoat().get())
+                .unlockedBy("has_" + woodSet.getName() + "_boat", has(woodSet.getBoat().get()))
+                .save(output, woodSet.getName() + "_chest_boat");
         buttonBuilder(woodSet.getButton().get(), Ingredient.of(woodSet.getPlanks().get()));
         slab(output, RecipeCategory.DECORATIONS, woodSet.getSlab(), woodSet.getPlanks().get());
         stairBuilder(woodSet.getStairs(), Ingredient.of(woodSet.getPlanks())).group(woodSet.getName())

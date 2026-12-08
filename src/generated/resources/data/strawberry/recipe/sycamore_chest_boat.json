@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "transportation",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "strawberry:sycamore_boat"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "strawberry:sycamore_chest_boat"
+  }
+}
