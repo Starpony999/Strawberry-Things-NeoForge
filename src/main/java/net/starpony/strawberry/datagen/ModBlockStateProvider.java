@@ -357,7 +357,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder()
                     .modelFile(model)
                     .rotationX(getXRotation(direction))
-                    .rotationY(getYRotation(direction))
+                    .rotationY(getClusterYRotation(direction))
                     .build();
         });
     }
@@ -368,7 +368,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
             default -> 90;
         };
     }
-    private int getYRotation(Direction direction) {
+    private int getClusterYRotation(Direction direction) {
+        return switch (direction) {
+            case NORTH -> 0;
+            case SOUTH -> 180;
+            case WEST -> 270;
+            case EAST -> 90;
+            default -> 0;
+        };
+    }
+
+    private int getWallTorchYRotation(Direction direction) {
         return switch (direction) {
             case NORTH -> 90;
             case SOUTH -> 270;
@@ -418,7 +428,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             Direction direction = state.getValue(WallTorchBlock.FACING);
             return ConfiguredModel.builder()
                     .modelFile(model)
-                    .rotationY(getYRotation(direction.getOpposite()))
+                    .rotationY(getWallTorchYRotation(direction.getOpposite()))
                     .build();
         });
     }
