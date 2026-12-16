@@ -412,7 +412,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
     private void torchBlock(TorchBlock block, ResourceLocation texture) {
         String name = key(block).getPath();
-        ModelFile model = models().withExistingParent(name, mcLoc("block/template_torch"))
+        ModelFile model = models().withExistingParent(name, modLoc("block/thick_torch"))
                 .texture("torch", texture)
                 .renderType("cutout");
         simpleBlock(block, model);
