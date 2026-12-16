@@ -3,6 +3,7 @@ package net.starpony.strawberry.datagen;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.starpony.strawberry.Strawberry;
@@ -107,7 +108,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         makeCrop(ModBlocks.CAULIFLOWER_CROP.get(), "cauliflower_stage_", "cauliflower_");
         makeCrop(ModBlocks.GRAPE_CROP.get(), "grape_stage_", "grape_");
-        makeCrop(ModBlocks.CORN_CROP.get(), "corn_stage_", "corn_");
+        makeCornCrop();
 
         makeBush(ModBlocks.STRAWBERRY_BUSH.get(), "strawberry_stage_", "strawberry_");
         makeBush(ModBlocks.BLUEBERRY_BUSH.get(), "blueberry_stage_", "blueberry_");
@@ -128,6 +129,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
     });
 }
 //Crops
+    private void makeCornCrop() {
+        getVariantBuilder(ModBlocks.CORN_CROP.get()).forAllStates(state -> {
+            boolean upper = state.getValue(CornCropBlock.HALF) == DoubleBlockHalf.UPPER;
+            int age = state.getValue(CornCropBlock.AGE);
+            int texture = upper ? 8 : age;
+            String modelName = "corn_stage_" + (upper ? "upper" : age);
+
+            return new ConfiguredModel[]{new ConfiguredModel(
+                    models().crop(modelName,
+                            ResourceLocation.fromNamespaceAndPath(Strawberry.MOD_ID, "block/corn_" + texture)
+                    ).renderType("cutout")
+            )};
+        });
+    }
+
     public void makeCrop(CropBlock block, String modelName, String textureName) {
     Function<BlockState, ConfiguredModel[]> function = state -> {
         IntegerProperty ageProp = getAgeProperty(block);
